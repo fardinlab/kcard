@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e0d"><title>KUBER88 • Card Studio</title>
+<meta name="description" content="KUBER88 team identity card generator.">
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="style.css">
+<script src="assets/qr.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><a class="brand" href="./" aria-label="KUBER88 Card Studio"><img src="assets/logo.png" alt="KUBER88"><span class="brand-divider"></span><span>CARD STUDIO<small>TEAM IDENTITY</small></span></a><span class="local"><i></i> Local &amp; private</span></div></header>
+<main class="main">
+<section class="intro"><div><p class="eyebrow"><span></span> KUBER88 TEAM</p><h1>Card <em>Generator.</em></h1><p>Founder, CEO ও সকল স্টাফের জন্য পরিচয়পত্র ও ডিউটি কার্ড তৈরি করুন।</p></div><button type="button" id="reset" class="button ghost">↻ &nbsp; রিসেট</button></section>
+<div class="workspace">
+<section class="panel editor"><div class="panel-heading"><span class="section-icon">✎</span><div><h2>কার্ডের তথ্য</h2><p>Employee information</p></div></div>
+<form id="form">
+<div class="role-picker"><p class="field-title">পদ অনুযায়ী কার্ড <span>Role template</span></p>
+<div class="role-grid" role="group" aria-label="Role template">
+<button type="button" class="role" data-role="founder" aria-pressed="false"><span class="role-symbol">◆</span><span>Founder</span></button>
+<button type="button" class="role" data-role="ceo" aria-pressed="false"><span class="role-symbol">♛</span><span>CEO</span></button>
+<button type="button" class="role" data-role="cashier" aria-pressed="false"><span class="role-symbol">▤</span><span>Cashier</span></button>
+<button type="button" class="role" data-role="support" aria-pressed="false"><span class="role-symbol">✦</span><span>Customer Service</span></button>
+<button type="button" class="role" data-role="manager" aria-pressed="false"><span class="role-symbol">▦</span><span>Manager</span></button>
+<button type="button" class="role active" data-role="custom" aria-pressed="true"><span class="role-symbol">＋</span><span>Other / Custom</span></button>
+</div></div>
+<div class="photo-upload"><div class="photo-thumb" id="thumb"><span>＋</span></div><div class="photo-text"><strong>প্রোফাইল ছবি</strong><small>JPG, PNG বা WEBP · সর্বোচ্চ 10 MB</small><div class="upload-actions"><label class="button small" for="photo">ছবি আপলোড</label><button type="button" id="removePhoto" class="text-button" hidden>মুছুন</button></div></div><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden></div><p class="error" id="photoError" role="alert"></p>
+<div class="signature-upload">
+<div class="signature-row"><div class="signature-thumb" id="signatureThumb"><span>✎</span></div><div class="photo-text"><strong>স্বাক্ষর <span class="optional">Optional</span></strong><small>নিজের বা অনুমোদিত কর্মকর্তার স্বাক্ষর</small><div class="upload-actions"><label class="button small" for="signature">সিগনেচার আপলোড</label><button type="button" id="removeSignature" class="text-button" hidden>মুছুন</button></div></div></div>
+<input type="file" id="signature" accept="image/jpeg,image/png,image/webp" hidden>
+<label class="signature-option"><input type="checkbox" id="whiteInk" checked> সাদা কালি / সাদা ব্যাকগ্রাউন্ড বাদ দিন</label>
+<label class="signature-option">স্বাক্ষরের ধরন <select id="signatureType"><option value="personal">Signature</option><option value="authorized">Authorized Signature</option></select></label>
+<p class="error" id="signatureError" role="alert"></p>
+</div>
+<div class="fields">
+<label class="full">পুরো নাম <span>Full name</span><input id="name" maxlength="64" placeholder="যেমন: Rahim Ahmed" autocomplete="off"></label>
+<label>পদবি <span>Position</span><input id="position" maxlength="48" placeholder="Team Leader"></label>
+<label>চাকরির ধরন <span>Optional</span><input id="jobType" maxlength="36" list="jobTypes" placeholder="Job type (optional)"><datalist id="jobTypes"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option><option>Internship</option></datalist></label>
+<label>বিভাগ <span>Department</span><input id="department" maxlength="42" placeholder="Operations"></label>
+<label>আইডি নম্বর <span>Employee ID</span><input id="employeeId" maxlength="24" placeholder="K88-001"></label>
+<label>ফোন নম্বর <span>Phone</span><input id="phone" type="tel" maxlength="28" placeholder="+880 1XXXXXXXXX"></label>
+<label>অফিসিয়াল ইমেইল <span>Official email</span><input id="email" type="email" maxlength="65" placeholder="name@company.com"></label>
+</div>
+<div class="form-divider"></div>
+<p class="field-title">কার্ডের বৈধতা ও যাচাই <span>Optional</span></p>
+<div class="fields official-fields">
+<label>ইস্যুর তারিখ <span>Issue date</span><input id="issueDate" type="date"></label>
+<label>মেয়াদ <span>Valid until</span><input id="validUntil" type="date"></label>
+<label class="full">ওয়েবসাইট <span>Official website</span><input id="officialWebsite" type="text" inputmode="url" maxlength="100" placeholder="company.com"></label>
+<label class="full">পরিচয় যাচাইয়ের লিংক <span>Verification URL</span><input id="verification" type="url" maxlength="240" placeholder="https://company.com/verify/employee-id"></label>
+<p class="field-help full" id="qrStatus" role="status">সঠিক verification URL দিলে QR তৈরি হবে। এটি নিজে থেকে পরিচয় যাচাই করে না।</p>
+<p class="error full" id="validityError" role="alert"></p>
+</div>
+<div class="form-divider"></div>
+<div class="duty-header"><div><p class="field-title">ডিউটি ও উপস্থিতি <span>Duty card</span></p><p class="duty-description">শিফটের সময়, তারিখ ও Clock In/Out কার্ডে দেখান।</p></div><label class="switch"><input id="showDuty" type="checkbox" aria-label="Include duty information"><span></span></label></div>
+<div id="dutyFields" hidden>
+<div class="duty-toolbar"><label class="duty-date">তারিখ <span>Duty date</span><input id="dutyDate" type="date"></label><button type="button" class="button small" id="shiftPreset">Split shift বসান</button></div>
+<p class="timezone">BST · Bangladesh (UTC+6)</p>
+<div class="shift-box"><h3>Morning shift</h3><div class="fields shift-fields">
+<label>Duty start<input id="morningStart" type="time"></label><label>Duty end<input id="morningEnd" type="time"></label>
+<label>Clock in<input id="morningIn" type="time"></label><label>Clock out<input id="morningOut" type="time"></label>
+</div></div>
+<div class="shift-box"><h3>Night shift</h3><div class="fields shift-fields">
+<label>Duty start<input id="nightStart" type="time"></label><label>Duty end<input id="nightEnd" type="time"></label>
+<label>Clock in<input id="nightIn" type="time"></label><label>Clock out<input id="nightOut" type="time"></label>
+</div></div>
+<div class="duty-summary"><span>মোট ডিউটি সময়</span><strong id="dutyHours">—</strong></div>
+</div>
+<div class="form-divider"></div>
+<p class="field-title">কার্ডের ডিজাইন <span>Layout</span></p>
+<div class="segmented" role="group" aria-label="Card layout"><button type="button" class="layout active" data-layout="landscape" aria-pressed="true"><span class="shape horizontal"></span> Horizontal</button><button type="button" class="layout" data-layout="portrait" aria-pressed="false"><span class="shape vertical"></span> Vertical</button></div>
+<p class="field-title accent-title">Accent color</p><div class="colors" role="group" aria-label="Accent color"><button type="button" class="color active" data-color="green" aria-pressed="true"><i></i> Neon green</button><button type="button" class="color red" data-color="red" aria-pressed="false"><i></i> Neon red</button></div>
+</form></section>
+<section class="panel preview"><div class="panel-heading preview-heading"><span class="section-icon">▣</span><div><h2>লাইভ প্রিভিউ</h2><p>Live card preview</p></div><span class="live"><i></i> LIVE</span></div>
+<div class="preview-stage" id="stage"><div class="canvas-wrap" id="canvasWrap"><canvas id="card" width="1080" height="680" aria-label="Employee card preview"></canvas></div><div class="stage-meta"><span id="size">1080 × 680 px</span><span>PNG · High resolution</span></div></div>
+<div class="preview-actions"><button id="download" class="button primary"><span class="download-icon">↓</span> কার্ড ডাউনলোড <span class="png-tag">PNG</span></button><button id="print" class="button secondary">প্রিন্ট কার্ড</button></div>
+<div class="privacy"><span class="lock">◇</span><p>আপনার ছবি ও তথ্য আপনার ডিভাইসেই থাকে। কোনো সার্ভারে আপলোড হয় না।</p></div>
+</section>
+</div>
+<footer><span>KUBER88 <b>Card Studio</b></span><span>Designed for your team.</span></footer>
+</main><div id="toast" role="status" aria-live="polite"></div>
+</body></html>
